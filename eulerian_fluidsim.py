@@ -171,47 +171,8 @@ class fluid:
         self.advect_smoke(dt)
 
 
-l = [
-    [
-    [0, 2, 5, 0, 0],
-    [0, 2, 5, 0, 0],
-    [0, 2, 5, 0, 0],
-    [0, 2, 5, 0, 0],
-    [0, 2, 5, 0, 0]
-],
-    [
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0]
-    ],
-    [
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0]
-    ],
-    [
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0]
-    ],
-    [
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0],
-        [0, 2, 5, 0, 0]
-    ],
-]
-fig, ax = plt.subplots(figsize=(6, 6))
-im = ax.imshow(l, cmap='gray', vmin=0, vmax=1, origin='lower')
-'''
-f = fluid(500, 500, 0.5)
+
+f = fluid(100, 100, 0.3)
 
 # walls: bottom, top, left solid; right column stays open
 f.s_grid[0, :] = 0
@@ -224,7 +185,7 @@ f.s_grid[45:55, 45:55] = 0.0
 f.s_grid[48:50, 18:20] = 0.0
 
 # inflow + smoke source in the same rows
-f.u_grid[40:60, 1] = 10.0
+f.u_grid[40:60, 1] = 20.0
 f.m_grid[40:60, 0] = 0.0
 
 fig, ax = plt.subplots(figsize=(6, 6))
@@ -233,7 +194,7 @@ im = ax.imshow(f.m_grid, cmap='gray', vmin=0, vmax=1, origin='lower', animated=T
 
 def update(frame):
     print(frame)
-    if frame == 10:
+    if frame == 20:
         f.u_grid[40:60, 1] = 0.0
         f.m_grid[40:60, 0] = 1.0
     f.simulate(0.1, 0.0, 40, None)
@@ -250,6 +211,4 @@ ani = FuncAnimation(
     blit=True        # Only redraw parts of the plot that changed (faster)
 )
 
-plt.show()
-'''
-# ani.save("animation.mp4", writer="ffmpeg", fps=30)
+ani.save("C:\\Users\\Zach\\OneDrive\\Desktop\\CV_stuff\\Projects\\eulerian_fluidsim\\Eulerian-Fluid-Simulationanimation.mp4", writer="ffmpeg", fps=30)
